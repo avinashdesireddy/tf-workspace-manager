@@ -2,7 +2,7 @@
   "name": "tf-workspace-manager",
   "displayName": "Terraform Workspace Manager",
   "description": "Switch between Terraform workspaces (dev/staging/prod state environments) across your root modules — from the status bar and a sidebar tree.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "tf-workspace-manager",
   "license": "MIT",
   "icon": "resources/icon.png",
