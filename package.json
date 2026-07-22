@@ -1,0 +1,169 @@
+{
+  "name": "tf-workspace-manager",
+  "displayName": "Terraform Workspace Manager",
+  "description": "Switch between Terraform workspaces (dev/staging/prod state environments) across your root modules — from the status bar and a sidebar tree.",
+  "version": "0.1.0",
+  "publisher": "tf-workspace-manager",
+  "license": "MIT",
+  "icon": "resources/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/avinashdesireddy/tf-workspace-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/avinashdesireddy/tf-workspace-manager/issues"
+  },
+  "homepage": "https://github.com/avinashdesireddy/tf-workspace-manager#readme",
+  "galleryBanner": {
+    "color": "#5C4EE5",
+    "theme": "dark"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "terraform",
+    "workspace",
+    "environment",
+    "tfstate",
+    "opentofu",
+    "infrastructure",
+    "hcl",
+    "iac"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/*.tf"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Terraform Workspace Manager",
+      "properties": {
+        "terraformWorkspaceManager.terraformPath": {
+          "type": "string",
+          "default": "terraform",
+          "description": "Path to the terraform executable. Use an absolute path if terraform is not on your PATH."
+        },
+        "terraformWorkspaceManager.excludeGlobs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/.terraform/**",
+            "**/node_modules/**",
+            "**/.git/**"
+          ],
+          "description": "Glob patterns to exclude when discovering Terraform root modules."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "tfWorkspaceManager",
+          "title": "Terraform Workspaces",
+          "icon": "resources/terraform.svg"
+        }
+      ]
+    },
+    "views": {
+      "tfWorkspaceManager": [
+        {
+          "id": "tfWorkspaceManager.rootModules",
+          "name": "Root Modules & Workspaces",
+          "icon": "resources/terraform.svg"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "tfWorkspaceManager.rootModules",
+        "contents": "No Terraform root modules found in this folder.\n[Refresh](command:tfWorkspaceManager.refresh)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "tfWorkspaceManager.refresh",
+        "title": "Terraform: Refresh Root Modules",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "tfWorkspaceManager.selectRootModule",
+        "title": "Terraform: Select Active Root Module",
+        "icon": "$(folder-active)"
+      },
+      {
+        "command": "tfWorkspaceManager.switchWorkspace",
+        "title": "Terraform: Switch Workspace",
+        "icon": "$(arrow-swap)"
+      },
+      {
+        "command": "tfWorkspaceManager.selectWorkspaceFromItem",
+        "title": "Terraform: Select This Workspace",
+        "icon": "$(check)"
+      },
+      {
+        "command": "tfWorkspaceManager.newWorkspace",
+        "title": "Terraform: New Workspace",
+        "icon": "$(add)"
+      },
+      {
+        "command": "tfWorkspaceManager.deleteWorkspace",
+        "title": "Terraform: Delete Workspace",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "tfWorkspaceManager.refresh",
+          "when": "view == tfWorkspaceManager.rootModules",
+          "group": "navigation@1"
+        },
+        {
+          "command": "tfWorkspaceManager.newWorkspace",
+          "when": "view == tfWorkspaceManager.rootModules",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "tfWorkspaceManager.selectRootModule",
+          "when": "view == tfWorkspaceManager.rootModules && viewItem == rootModule",
+          "group": "inline@1"
+        },
+        {
+          "command": "tfWorkspaceManager.newWorkspace",
+          "when": "view == tfWorkspaceManager.rootModules && viewItem == rootModule",
+          "group": "1_modify@1"
+        },
+        {
+          "command": "tfWorkspaceManager.selectWorkspaceFromItem",
+          "when": "view == tfWorkspaceManager.rootModules && viewItem == workspace",
+          "group": "inline@1"
+        },
+        {
+          "command": "tfWorkspaceManager.deleteWorkspace",
+          "when": "view == tfWorkspaceManager.rootModules && viewItem == workspace",
+          "group": "inline@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "tsc -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
